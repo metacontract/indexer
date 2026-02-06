@@ -77,9 +77,10 @@ impl ConfigUtil {
         <digit> ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
         
         "##;
-        let grammar: Grammar = input.parse().unwrap();
+        let grammar: Grammar = input.parse().expect("Failed to parse grammar definition");
+        let parser = grammar.build_parser().expect("Failed to build parser from grammar");
         let sentence = constraint_name.clone();
-        let parses: Vec<ParseTree> = grammar
+        let parses: Vec<ParseTree> = parser
             .parse_input(&sentence)
             .collect();
 
